@@ -2,17 +2,31 @@ namespace SpriteKind {
     export const Object = SpriteKind.create()
 }
 
+let timeLeft = 30
+let gameActive = true
+
 // Check win condition
 function checkWinCondition() {
     if (info.score() >= 10) {
+        gameActive = false
         game.setGameOverEffect(true, effects.confetti)
         game.gameOver(true)
+    }
+}
+
+// Check lose condition
+function checkLoseCondition() {
+    if (timeLeft <= 0 && gameActive) {
+        gameActive = false
+        game.setGameOverEffect(false, effects.melt)
+        game.gameOver(false)
     }
 }
 
 // Game over when you reach the end of the
 // neighborhood
 scene.onOverlapTile(SpriteKind.Player, myTiles.tile3, function (sprite, location) {
+    gameActive = false
     game.setGameOverEffect(true, effects.confetti)
     game.gameOver(true)
 })
@@ -283,3 +297,23 @@ for (let value of tiles.getTilesByType(myTiles.tile2)) {
         `, SpriteKind.Object)
     tiles.placeOnTile(myRedHouse, value)
 }
+
+// Display timer on screen
+let timerText = "Time: 30"
+
+// Timer countdown loop
+game.onUpdateInterval(100, function () {
+    if (gameActive) {
+        timeLeft = timeLeft - 0.1
+        if (timeLeft < 0) {
+            timeLeft = 0
+        }
+        timerText = "Time: " + Math.round(timeLeft * 10) / 10
+        checkLoseCondition()
+    }
+})
+
+// Draw timer on screen every frame
+game.onUpdate(function () {
+    screen.printZNumber(5, 0, timerText, 1, Color.White, image.font8)
+})
