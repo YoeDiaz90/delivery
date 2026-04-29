@@ -1,6 +1,15 @@
 namespace SpriteKind {
     export const Object = SpriteKind.create()
 }
+
+// Check win condition
+function checkWinCondition() {
+    if (info.score() >= 10) {
+        game.setGameOverEffect(true, effects.confetti)
+        game.gameOver(true)
+    }
+}
+
 // Game over when you reach the end of the
 // neighborhood
 scene.onOverlapTile(SpriteKind.Player, myTiles.tile3, function (sprite, location) {
@@ -135,6 +144,7 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Object, function (sprite, ot
     music.magicWand.play()
     sprite.destroy(effects.confetti, 500)
     info.changeScoreBy(1)
+    checkWinCondition()
 })
 // Lose a point for driving into a house
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Object, function (sprite, otherSprite) {
@@ -185,7 +195,7 @@ for (let value of tiles.getTilesByType(myTiles.tile1)) {
         dbb888aa8aa8aa8aa8aa8a8aa8a8aa8aa8aa8aa8aa888bbd
         dbbaa8aa8888aa8aa8aa8a8aa8a8aa8aa8aa8888aa8aabbd
         dccaa8aa8aa8aa8aa8888a8aa8a8888aa8aa8aa8aa8aaccd
-        bcbaa8888aa8aa8888aa888aa888aa8888aa8aa8888aabcb
+        bcbaa8888aa8aa8888aa8888aa888aa8888aa8aa8888aabcb
         dbbaa8aa8aa8888aa8aa8a8aa8a8aa8aa8888aa8aa8aabbd
         dbb888aa8aa8aa8aa8aa8a8aa8a8aa8aa8aa8aa8aa888bbd
         dccaa8aa8888aa8aa8aa8a8aa8a8aa8aa8aa8888aa8aaccd
